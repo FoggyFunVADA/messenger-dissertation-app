@@ -1,0 +1,36 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  elasticsearch:
+    uris: http://localhost:9200
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+
+app:
+  admin:
+    username: admin
+    email: admin@test.local
+    password: admin123
+  jwt:
+    secret: test-secret-key-that-is-long-enough-for-hmac-sha256-algorithm-testing
+    expiration-ms: 3600000
+  ai:
+    provider: mock
+  benchmark:
+    seed-user-prefix: benchmark_user
+    seed-user-password: benchmark123
+  cors:
+    allowed-origins: http://localhost:5173
+
+logging:
+  level:
+    root: WARN
+    com.messenger.app: INFO

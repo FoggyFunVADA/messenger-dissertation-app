@@ -1,0 +1,25 @@
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+
+# Java
+backend/target/
+backend/.mvn/
+backend/logs/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

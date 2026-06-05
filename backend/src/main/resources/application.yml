@@ -1,0 +1,77 @@
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+  application:
+    name: messenger-backend
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_ROOT_USER:admin}:${MONGO_ROOT_PASSWORD:admin123}@localhost:${MONGO_PORT:27017}/${MONGO_DATABASE:messenger}?authSource=admin
+    redis:
+      host: localhost
+      port: ${REDIS_PORT:6379}
+  elasticsearch:
+    uris: http://localhost:${ELASTICSEARCH_PORT:9200}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5433}/${POSTGRES_DB:messenger_benchmark}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres123}
+    driver-class-name: org.postgresql.Driver
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:5MB}
+      max-request-size: ${MAX_UPLOAD_SIZE:5MB}
+
+server:
+  port: ${SERVER_PORT:8082}
+
+app:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    email: ${ADMIN_EMAIL:admin@messenger.local}
+    password: ${ADMIN_PASSWORD:admin123}
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-secure-random-secret-at-least-256-bits-long-for-production}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  ai:
+    provider: ${AI_PROVIDER:mock}
+    base-url: ${AI_BASE_URL:http://localhost:11434}
+    model: ${AI_MODEL:llama3.2}
+  benchmark:
+    seed-user-prefix: ${BENCHMARK_USER_PREFIX:benchmark_user}
+    seed-user-password: ${BENCHMARK_USER_PASSWORD:benchmark123}
+  storage:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ROOT_USER:minioadmin}
+    secret-key: ${MINIO_ROOT_PASSWORD:minioadmin}
+    bucket: ${MINIO_BUCKET:messenger-files}
+    max-file-size-bytes: ${MAX_UPLOAD_SIZE_BYTES:5242880}
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    root: INFO
+    com.messenger.app: DEBUG
+    com.messenger.app.search: INFO
+  file:
+    name: logs/app.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
